@@ -46,6 +46,13 @@ h2{font-size:1.1rem;font-weight:500;color:var(--bright)}
 .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:.7rem;color:var(--accent);padding-top:.15rem}
 .steps strong{color:var(--bright);font-weight:500}
 .design-shot a{display:block}
+.gallery{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.75rem;margin-top:1.5rem;scrollbar-width:thin;scrollbar-color:var(--border-h) transparent}
+.shot{flex:0 0 200px;scroll-snap-align:start;margin:0}
+.shot a{display:block;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fdf6ee;transition:border-color .15s,transform .15s}
+.shot a:hover{border-color:var(--border-h);transform:translateY(-2px)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{margin-top:.6rem;font-family:var(--mono);font-size:.66rem;color:var(--muted);line-height:1.5}
+.shot figcaption strong{display:block;color:var(--bright);font-weight:500;font-family:var(--font);font-size:.8rem}
 .features{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
 .features li{padding:1rem;border:1px solid var(--border);font-size:.84rem;color:var(--text);line-height:1.6}
 .features strong{display:block;color:var(--bright);font-weight:500;margin-bottom:.3rem}
@@ -109,7 +116,34 @@ footer{border-top:1px solid var(--border);position:relative;z-index:1}
   </section>
 
   <section class="section">
-    <div class="section-heading"><span class="section-num">03</span><h2>Modélisation de la base de données</h2></div>
+    <div class="section-heading"><span class="section-num">03</span><h2>Aperçu de l'application</h2></div>
+    <p>AIdonow est pensée d'abord pour le mobile. Voici le parcours complet d'un voyage de groupe, de la création de l'événement jusqu'au programme final. Faire défiler pour voir tous les écrans, cliquer pour agrandir.</p>
+    <div class="gallery">
+      <figure class="shot">
+        <a href="aidonow-accueil.jpg" target="_blank" rel="noopener noreferrer"><img src="aidonow-accueil.jpg" alt="Écran accueil de l'application AIdonow" loading="lazy" width="556" height="1204"></a>
+        <figcaption><strong>Accueil</strong>Les événements en cours et à venir.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="aidonow-creation.jpg" target="_blank" rel="noopener noreferrer"><img src="aidonow-creation.jpg" alt="Écran création de l'application AIdonow" loading="lazy" width="556" height="1204"></a>
+        <figcaption><strong>Création</strong>Destination, dates, type de sortie.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="aidonow-evenement.jpg" target="_blank" rel="noopener noreferrer"><img src="aidonow-evenement.jpg" alt="Écran événement de l'application AIdonow" loading="lazy" width="556" height="1204"></a>
+        <figcaption><strong>Événement</strong>Avancement du groupe et plan validé.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="aidonow-vote.jpg" target="_blank" rel="noopener noreferrer"><img src="aidonow-vote.jpg" alt="Écran vote de l'application AIdonow" loading="lazy" width="556" height="1204"></a>
+        <figcaption><strong>Vote</strong>Notation des suggestions de l’IA.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="aidonow-programme.jpg" target="_blank" rel="noopener noreferrer"><img src="aidonow-programme.jpg" alt="Écran programme de l'application AIdonow" loading="lazy" width="556" height="1204"></a>
+        <figcaption><strong>Programme</strong>Itinéraire jour par jour généré.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><span class="section-num">04</span><h2>Modélisation de la base de données</h2></div>
     <p>Avant le développement, nous avons conçu le schéma relationnel de l'application. Il s'organise autour de sept tables : <strong>users</strong>, <strong>events</strong>, <strong>invitations</strong>, <strong>preferences</strong>, <strong>suggestions</strong>, <strong>votes</strong> et <strong>results</strong>.</p>
     <p>Un utilisateur organise plusieurs événements et peut être invité à d'autres via la table <strong>invitations</strong>. Un événement regroupe les préférences des participants, les suggestions et un résultat final. Les suggestions sont rattachées à l'événement, et non à une préférence, car l'IA les génère à partir des envies de tout le groupe. Chaque suggestion reçoit ensuite les votes des participants.</p>
     <figure class="design-shot">
@@ -119,7 +153,7 @@ footer{border-top:1px solid var(--border);position:relative;z-index:1}
   </section>
 
   <section class="section">
-    <div class="section-heading"><span class="section-num">04</span><h2>Technologies</h2></div>
+    <div class="section-heading"><span class="section-num">05</span><h2>Technologies</h2></div>
     <div class="tags">
       <span class="tag">Ruby</span><span class="tag">Rails 8.1</span><span class="tag">PostgreSQL</span>
       <span class="tag">OpenAI</span><span class="tag">Devise</span><span class="tag">Pundit</span>
@@ -129,7 +163,7 @@ footer{border-top:1px solid var(--border);position:relative;z-index:1}
   </section>
 
   <section class="section">
-    <div class="section-heading"><span class="section-num">05</span><h2>Fonctionnalités</h2></div>
+    <div class="section-heading"><span class="section-num">06</span><h2>Fonctionnalités</h2></div>
     <ul class="features">
       <li><strong>Authentification</strong>Inscription, connexion et profil utilisateur avec Devise.</li>
       <li><strong>Événements et invitations</strong>Création d'événements, invitations par nom ou par lien partageable, relances.</li>
@@ -141,7 +175,7 @@ footer{border-top:1px solid var(--border);position:relative;z-index:1}
   </section>
 
   <section class="section">
-    <div class="section-heading"><span class="section-num">06</span><h2>Liens</h2></div>
+    <div class="section-heading"><span class="section-num">07</span><h2>Liens</h2></div>
     <div class="links">
       <a class="link" href="https://aidonow.me" target="_blank" rel="noopener noreferrer">
         <div><div class="link-label">Application en ligne</div><div class="link-title">aidonow.me</div></div><span class="arrow">↗</span>
